@@ -109,7 +109,6 @@ function ENT:StartEmit( currentLoopCount )
 		self.MySound:PlayEx( startVolume, pitch )
 		if startVolume ~= volume then self.MySound:ChangeVolume( volume, fadeIn ) end
 
-
 	-- We can calculate the duration here since we've finally picked an exact sound
 	-- Maybe we should save length per sound in a table instead of recalculating each time...
 	local playLength	= self:GetAutoLength() and MVSoundEmitter.CalculateSoundDuration( snd, pitch ) or self:GetLength() or 0

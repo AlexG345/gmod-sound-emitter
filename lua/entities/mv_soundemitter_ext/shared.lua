@@ -39,25 +39,34 @@ function ENT:SetupDataTables()
 	self:NetworkVar( "Bool",	"DamageToggle",		{ KeyName = "dmgtoggle",		Edit = { type = "Bool",	order = 34, category = c, title = t .. "dmgtoggle" } } )
 	self:NetworkVar( "Bool",	"On" )
 
-	local setter = self.SetKey
-	function self:SetKey( key )
-		setter( self, key )
-		self:UpdateNumpadActions()
+	do
+		local setter = self.SetKey
+		function self:SetKey( key )
+			setter( self, key )
+			self:UpdateNumpadActions()
+		end
 	end
 
-	local setter = self.SetReverse
-	function self:SetReverse( reverse )
-		if reverse == self:GetReverse() then return end
-		setter( self, reverse )
-		self:UpdateNumpadActions()
+	do
+		local setter = self.SetReverse
+		function self:SetReverse( reverse )
+			if reverse == self:GetReverse() then return end
+			setter( self, reverse )
+			self:UpdateNumpadActions()
+		end
 	end
 
-	local setter = self.SetSound
-	function self:SetSound( sound )
-		-- Need to stop the old sound before updating.
-		if self:GetOn() then self:StopEmit() end
-		setter( self, sound )
-		self:UpdateSound()
+	do
+		local setter = self.SetSound
+		function self:SetSound( sound )
+			-- Need to stop the old sound before updating.
+			-- Duplicator will re apply network vars, which will stop the sound emitter if we
+			-- do not check if the sound is the same (this was the cause of an annoying to find bug)
+			if sound == self:GetSound() then return end
+			if self:GetOn() then self:StopEmit() end
+			setter( self, sound )
+			self:UpdateSound()
+		end
 	end
 
 	if SERVER then

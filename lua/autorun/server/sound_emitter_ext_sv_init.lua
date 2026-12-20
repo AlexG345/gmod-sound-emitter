@@ -135,12 +135,13 @@ end
 
 
 
-function MVSoundEmitter.MakeSoundEmitter(  ply, pos, ang, ... ) -- look at duplicatorKeys table for ... args order !
+function MVSoundEmitter.MakeSoundEmitter( ply, pos, ang, ... ) -- look at duplicatorKeys table for vararg order
 
 	if not ply:CheckLimit( "mv_soundemitters" ) then return false end
 
 	-- Get the emitter properties table
 	local properties = ( type( ... ) == "table" ) and ... or MVSoundEmitter.ToSoundEmitterProperties( ... )
+	properties.nocollide = true
 
 	if not ( properties.model and util.IsValidModel( properties.model ) ) then
 		ply:ChatPrint( "Invalid model!" )
@@ -161,7 +162,6 @@ function MVSoundEmitter.MakeSoundEmitter(  ply, pos, ang, ... ) -- look at dupli
 
 	return emitter
 end
-
 
 
 duplicator.RegisterEntityClass( "mv_soundemitter", MVSoundEmitter.MakeSoundEmitter, "pos", "ang", unpack( MVSoundEmitter.duplicatorKeys ) )
