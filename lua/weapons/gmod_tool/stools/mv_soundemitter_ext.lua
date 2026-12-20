@@ -39,7 +39,7 @@ if file.Exists( "soundemitter_ext/custom_sound_presets.txt", "DATA" ) then
 end
 
 
-if SERVER then
+do
 	local s, flags = game.SinglePlayer(), bit.bor( FCVAR_ARCHIVE, FCVAR_REPLICATED, FCVAR_NOTIFY )
 	CreateConVar( "sbox_maxmv_soundemitters", 3, flags, "The maximum amount of sound emitters each player can have.", 0 )
 	CreateConVar( "sv_mv_soundemitter_min_looplength", s and 0 or 0.15, flags, "The minimum duration of a loop.", 0 )
@@ -56,7 +56,7 @@ if CLIENT then
 		pitchConVar 	 = GetConVar( mode .. "_pitch" )
 		dspConVar		 = GetConVar( mode .. "_dsp" )
 	end
-	-- lua refresh .. ..
+	-- lua refresh
 	refreshConVar()
 
 	hook.Add( "InitPostEntity", "mv_soundemitter_ext_init", function()
